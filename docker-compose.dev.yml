@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: food-db-dev
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - dev_db_data:/var/lib/postgresql/data
+      - ./init-multiple-dbs.sql:/docker-entrypoint-initdb.d/init-multiple-dbs.sql
+    networks:
+      - dev_net
+
+
+  user_service:
+    build: ./services/user_services
+    container_name: user-service-dev
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./services/user_services:/app
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${USER_DB_NAME}
+      - SECRET_KEY=${SECRET_KEY}
+      - ALGORITHM=${ALGORITHM}
+      - PAYMENT_SERVICE_URL=${PAYMENT_SERVICE_URL}
+      - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET}
+    depends_on:
+      - db
+    networks:
+      - dev_net
+
+  restaurant_service:
+    build: ./services/restaurant_services
+    container_name: restaurant-service-dev
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./services/restaurant_services:/app
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${RESTAURANT_DB_NAME}
+      - SECRET_KEY=${SECRET_KEY}
+      - ALGORITHM=${ALGORITHM}
+      - PAYMENT_SERVICE_URL=${PAYMENT_SERVICE_URL}
+      - ORDER_SERVICE_URL=${ORDER_SERVICE_URL}
+      - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET}
+    depends_on:
+      - db
+    networks:
+      - dev_net
+
+  payment_service:
+    build: ./services/payment_services
+    container_name: payment-service-dev
+    ports:
+      - "5004:5004"
+    volumes:
+      - ./services/payment_services:/app
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${PAYMENT_DB_NAME}
+      - SECRET_KEY=${SECRET_KEY}
+      - ALGORITHM=${ALGORITHM}
+      - RESTAURANT_SERVICE_URL=${RESTAURANT_SERVICE_URL}
+      - ORDER_SERVICE_URL=${ORDER_SERVICE_URL}
+      - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET}
+    depends_on:
+      - db
+    networks:
+      - dev_net
+
+  order_service:
+    build: ./services/order_services
+    container_name: order-service-dev
+    ports:
+      - "5003:5003"
+    volumes:
+      - ./services/order_services:/app
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${ORDER_DB_NAME}
+      - SECRET_KEY=${SECRET_KEY}
+      - ALGORITHM=${ALGORITHM}
+      - RESTAURANT_SERVICE_URL=${RESTAURANT_SERVICE_URL}
+      - PAYMENT_SERVICE_URL=${PAYMENT_SERVICE_URL}
+      - USER_SERVICE_URL=${USER_SERVICE_URL}
+      - INTERNAL_SERVICE_SECRET=${INTERNAL_SERVICE_SECRET}
+    depends_on:
+      - db
+    networks:
+      - dev_net
+
+networks:
+  dev_net:
+    driver: bridge
+
+volumes:
+  dev_db_data:
