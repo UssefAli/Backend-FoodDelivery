@@ -15,7 +15,7 @@ services:
 
 
   user_service:
-    build: ./services/user_services
+    image: user-service:latest
     container_name: user-service-dev
     ports:
       - "5001:5001"
@@ -33,7 +33,7 @@ services:
       - dev_net
 
   restaurant_service:
-    build: ./services/restaurant_services
+    image: restaurant-service:latest
     container_name: restaurant-service-dev
     ports:
       - "5002:5002"
@@ -52,7 +52,7 @@ services:
       - dev_net
 
   payment_service:
-    build: ./services/payment_services
+    image: payment-service:latest
     container_name: payment-service-dev
     ports:
       - "5004:5004"
@@ -71,7 +71,7 @@ services:
       - dev_net
 
   order_service:
-    build: ./services/order_services
+    image: order-service:latest
     container_name: order-service-dev
     ports:
       - "5003:5003"
@@ -89,6 +89,21 @@ services:
       - db
     networks:
       - dev_net
+  web_service:
+    image: web-service:latest
+    container_name: web-service-dev
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./services/web_services:/app
+    depends_on:
+      - user_service
+      - order_service
+      - restaurant_service
+      - payment_service
+    networks:
+      - dev_net
+
 
 networks:
   dev_net:

@@ -75,6 +75,7 @@ def order_food():
             customer_id=g.current_user["user_id"],
             restaurant_id=restaurant_id,
             delivery_address=delivery_address,
+            payment_method=payment_method,
             total_price=total_price,
         )
         
@@ -136,13 +137,13 @@ def current_orders():
         result = db.execute(stmnt).scalars().all()
         
         active_orders = []
-        items = []
         if len(result) == 0:
             return jsonify(active_orders) , 200
         
         for order in result:
             if not order:
                 break
+            items = []
             for item in order.items:
                 response = requests.get(f"{RESTAURANT_SERVICE_URL}/menu-items/{item.menu_item_id}" , headers={"Internal-Secret" :f"{INTERNAL_SERVICE_SECRET}" })
                 if response.status_code != 200:                       
@@ -175,17 +176,18 @@ def current_orders():
                 delivery_name = user["name"]
                 phone_number = user["phone_number"]
 
-        active_orders.append({
-            "order_id" : order.id,
-            "resturant" : resturant["name"],
-            "total_price": float(order.total_price), 
-            "status": order.status,
-            "items" : items,
-            "delivery_name" : delivery_name,
-            "delivery_number" : phone_number,
-            "created_at": order.created_at.strftime("%H:%M"),
-            "updated_at": order.updated_at.strftime("%H:%M") if order.updated_at else "" 
-        })
+            active_orders.append({
+                "order_id" : order.id,
+                "resturant" : resturant["name"],
+                "total_price": float(order.total_price),
+                "payment_method": order.payment_method,
+                "status": order.status,
+                "items" : items,
+                "delivery_name" : delivery_name,
+                "delivery_number" : phone_number,
+                "created_at": order.created_at.strftime("%H:%M"),
+                "updated_at": order.updated_at.strftime("%H:%M") if order.updated_at else "" 
+            })
         
         return jsonify(active_orders), 200
     except Exception as e:

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block page_id %}signin{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5 col-lg-4">
+        <div class="fd-card">
+            <div class="card-body p-4 p-lg-5">
+                <h3 class="card-title text-center mb-1">Welcome back</h3>
+                <p class="text-center fd-muted mb-4">Sign in to continue using Food Delivery.</p>
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="email" class="form-control form-control-lg" placeholder="name@example.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="password" class="form-control form-control-lg" required>
+                    </div>
+
+                    <button type="submit" id="signInBtn" class="btn btn-primary w-100 py-2 fw-semibold">
+                        <span id="btnText">Sign In</span>
+                        <span id="btnSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                    </button>
+                </form>
+                <p class="text-center mt-3 mb-0">
+                    Don't have an account? <a href="/signup" class="text-decoration-none">Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

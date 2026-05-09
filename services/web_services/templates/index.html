@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block page_id %}home{% endblock %}
+{% block content %}
+
+<div class="row align-items-center py-5" style="min-height: 70vh;">
+    <div class="col-lg-6">
+        <h1 class="display-3 fw-bold lh-1 mb-3">Delicious food, <span class="text-primary">delivered fast.</span></h1>
+        <!-- <p class="lead text-muted mb-4">Experience the next generation of food delivery powered by a cutting-edge microservices architecture. Secure, reliable, and incredibly fast.</p> -->
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <a href="/signin" class="btn btn-primary btn-lg px-4 me-md-2 shadow">Get Started</a>
+        </div>
+    </div>
+    <div class="col-lg-6 d-none d-lg-block">
+        <div class="bg-primary bg-gradient rounded-5 shadow-lg p-5 text-white text-center">
+            <h2 class="fw-light">Active Restaurants</h2>
+            <div class="display-1 fw-bold">24/7</div>
+            <p class="opacity-75"></p>
+            <div class="mt-4 pt-4 border-top border-white border-opacity-25">
+                <p>Real-time tracking • Secure Payments</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 py-5 row-cols-1 row-cols-lg-3 border-top">
+    <div class="col d-flex align-items-start">
+        <div class="icon-square text-bg-light d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3 rounded">
+            🚚
+        </div>
+        <div>
+            <h3 class="fs-4">Fast Delivery</h3>
+            <p>Our optimized routing service ensures your food arrives hot and fresh every single time.</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <div class="icon-square text-bg-light d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3 rounded">
+            🛡️
+        </div>
+        <div>
+            <h3 class="fs-4">Secure Payments</h3>
+            <p>Built-in transaction security via our dedicated Payment Microservice and encrypted gateways.</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <div class="icon-square text-bg-light d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3 rounded">
+            📱
+        </div>
+        <div>
+            <h3 class="fs-4">Modern UI</h3>
+            <p>A seamless, responsive experience designed for both desktop and mobile users.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

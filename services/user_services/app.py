@@ -3,7 +3,11 @@ from routes.auth import auth_bp
 from routes.internal import internal_bp
 from database.database import init_db
 
+from flask_cors import CORS
+
 app = Flask(__name__)
+CORS(app)
+
 
 with app.app_context():
     init_db()

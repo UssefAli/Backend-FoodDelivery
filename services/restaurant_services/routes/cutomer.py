@@ -46,7 +46,7 @@ def show_restaurants():
         stmnt = select(Restaurant).where(Restaurant.is_active == True)
         result = db.execute(stmnt).scalars().all()
         
-        restaurants = [{ "restaurant id" : r.id, "name": r.name , "address" : r.address} for r in result]
+        restaurants = [{ "restaurant_id" : r.id, "name": r.name , "address" : r.address} for r in result]
         return jsonify(restaurants), 200
     
     except Exception as e:

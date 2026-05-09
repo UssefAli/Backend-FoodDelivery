@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FoodDash</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --fd-bg: #f6f8fb;
+            --fd-surface: #ffffff;
+            --fd-border: #e9edf5;
+            --fd-text: #0f172a;
+            --fd-muted: #64748b;
+            --fd-primary: #2563eb;
+            --fd-primary-soft: #eff6ff;
+        }
+        body {
+            background: var(--fd-bg);
+            color: var(--fd-text);
+        }
+        .fd-navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        }
+        .fd-card {
+            border: none;
+            border-radius: 1rem;
+            background: var(--fd-surface);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+        .fd-muted { color: var(--fd-muted); }
+        .fd-section-title {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .status-pill {
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.38rem 0.72rem;
+            text-transform: capitalize;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 6px 14px rgba(15, 23, 42, 0.08);
+            letter-spacing: 0.01em;
+        }
+        .status-pending { background: linear-gradient(135deg, #fff1e7, #ffe2ce); color: #9a3412; }
+        .status-preparing { background: linear-gradient(135deg, #fef9c3, #fde68a); color: #854d0e; }
+        .status-ready { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #166534; }
+        .status-out_for_delivery { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e3a8a; }
+        .status-delivered { background: linear-gradient(135deg, #ecfeff, #cffafe); color: #155e75; }
+        .status-completed { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #166534; }
+    </style>
+</head>
+<body data-page="{% block page_id %}default{% endblock %}">
+    <nav class="navbar navbar-expand-lg fd-navbar sticky-top mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="/">Food Delivery</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center" id="nav-links"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <div id="global-alert-container" class="position-fixed top-0 end-0 p-3" style="z-index: 1080;"></div>
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -3,9 +3,11 @@ from routes.owner import owner_bp
 from database.database import init_db
 from routes.internal import internal_bp
 from routes.cutomer import customer_bp
-
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)
+
 
 with app.app_context():
     init_db()

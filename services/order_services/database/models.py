@@ -13,6 +13,7 @@ class Order(Base):
     restaurant_id = Column(Integer, nullable=False)
     delivery_id = Column(UUID(as_uuid=True), nullable=True) 
     delivery_address = Column(String(255), nullable=False)
+    payment_method = Column(String, nullable=False)
     status = Column(String, default=OrderStatus.PENDING.value)
     total_price = Column(Numeric(10, 2), nullable=False)
     created_at = Column(DateTime, server_default=func.now())

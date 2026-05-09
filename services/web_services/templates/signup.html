@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block page_id %}signup{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-7 col-lg-6">
+        <div class="fd-card">
+            <div class="card-body p-4 p-lg-5">
+                <h3 class="card-title text-center mb-1">Create your account</h3>
+                <p class="text-center fd-muted mb-4">Choose a role and start using FoodDash.</p>
+                <form id="signupForm">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="name" class="form-control form-control-lg" placeholder="Your full name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="email" class="form-control form-control-lg" placeholder="name@example.com" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="password" class="form-control form-control-lg" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="phone_number" class="form-control form-control-lg" placeholder="010..." required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">I am a...</label>
+                        <select id="role" class="form-select" required>
+                            <option value="" selected disabled></option>
+                            <option value="customer">Customer (Order Food)</option>
+                            <option value="owner">Restaurant Owner</option>
+                            <option value="delivery">Delivery Driver</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="signupBtn" class="btn btn-primary w-100 py-2 fw-semibold">
+                        <span id="btnText">Register</span>
+                        <span id="btnSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                    </button>
+                </form>
+                <p class="text-center mt-3 mb-0">
+                    Already have an account? <a href="/signin" class="text-decoration-none">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

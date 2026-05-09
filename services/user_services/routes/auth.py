@@ -66,7 +66,7 @@ def login():
         user = db.execute(stmt).scalar_one_or_none()
 
         if not user or not verify_password(data.get('password'), user.password_hash):
-            return jsonify({"error": "Invalid email or password"}), 401
+            return jsonify({"error": "invalid email or password"}), 400
 
         data = {
             "user_id": str(user.id),

@@ -11,6 +11,68 @@ import os
 owner_bp = Blueprint('owner_bp', __name__)
 
 
+@owner_bp.route('/restaurant', methods=['GET'])
+@token_required
+def get_my_restaurant():
+    current_user = g.current_user
+    db = SessionLocal()
+    try:
+        if current_user["role"] not in (UserRole.OWNER.value):
+            return jsonify({"error": "unauthorized access"}), 401
+
+        stmnt = select(Restaurant).where(Restaurant.owner_id == current_user["user_id"])
+        restaurant = db.execute(stmnt).scalar_one_or_none()
+        if not restaurant:
+            return jsonify({"error": "No restaurant found"}), 404
+
+        return jsonify({
+            "id": restaurant.id,
+            "name": restaurant.name,
+            "address": restaurant.address,
+            "is_active": restaurant.is_active
+        }), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
+
+
+@owner_bp.route('/restaurant', methods=['PUT'])
+@token_required
+def update_my_restaurant():
+    current_user = g.current_user
+    data = request.get_json()
+    db = SessionLocal()
+    try:
+        if current_user["role"] not in (UserRole.OWNER.value):
+            return jsonify({"error": "unauthorized access"}), 401
+
+        stmnt = select(Restaurant).where(Restaurant.owner_id == current_user["user_id"])
+        restaurant = db.execute(stmnt).scalar_one_or_none()
+        if not restaurant:
+            return jsonify({"error": "No restaurant found"}), 404
+
+        restaurant.name = data.get("name", restaurant.name)
+        restaurant.address = data.get("address", restaurant.address)
+        db.commit()
+        db.refresh(restaurant)
+
+        return jsonify({
+            "message": "Restaurant updated successfully",
+            "restaurant": {
+                "id": restaurant.id,
+                "name": restaurant.name,
+                "address": restaurant.address,
+                "is_active": restaurant.is_active
+            }
+        }), 200
+    except Exception as e:
+        db.rollback()
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
+
+
 
 @owner_bp.route('/setup', methods=['POST'])
 @token_required
@@ -56,6 +118,38 @@ def setup_restaurant():
     
 
 
+
+
+@owner_bp.route('/menu/items', methods=['GET'])
+@token_required
+def list_items():
+    current_user = g.current_user
+    db = SessionLocal()
+    try:
+        if current_user["role"] not in (UserRole.OWNER.value):
+            return jsonify({"error": "unauthorized access"}), 401
+
+        stmnt = select(Restaurant).where(Restaurant.owner_id == current_user["user_id"])
+        restaurant = db.execute(stmnt).scalar_one_or_none()
+        if not restaurant:
+            return jsonify({"error": "no Resturant Found"}), 404
+
+        item_stmt = select(MenuItem).where(MenuItem.restaurant_id == restaurant.id)
+        items = db.execute(item_stmt).scalars().all()
+        return jsonify([
+            {
+                "id": item.id,
+                "name": item.name,
+                "description": item.description,
+                "price": float(item.price),
+                "is_available": item.is_available
+            }
+            for item in items
+        ]), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        db.close()
 
 
 @owner_bp.route('/menu/items', methods=['POST'])
@@ -301,7 +395,7 @@ def update_order_status(order_id):
     current_user = g.current_user
     data = request.get_json()
     new_status = data.get("status")
-    if new_status not in (OrderStatus.PREPARING.value , OrderStatus.READY.value ):
+    if new_status not in (OrderStatus.READY.value ):
         return jsonify({"error": "invalid status"}), 400
     db = SessionLocal()
 

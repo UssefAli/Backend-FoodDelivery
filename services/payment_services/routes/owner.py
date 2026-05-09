@@ -47,7 +47,7 @@ def view_all_transactions():
                 "method" : result.method,
                 "amount" : result.amount,
                 "status" : result.status,
-                "created at" : result.created_at.strftime("%H:%M")
+                "created at" : result.created_at.strftime("%Y-%m-%d %H:%M")
             })
         
         return jsonify(all_transactions) , 200

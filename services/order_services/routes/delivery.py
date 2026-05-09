@@ -13,6 +13,7 @@ PAYMENT_SERVICE_URL = os.getenv('PAYMENT_SERVICE_URL')
 RESTAURANT_SERVICE_URL = os.getenv('RESTAURANT_SERVICE_URL')
 INTERNAL_SERVICE_SECRET = os.getenv('INTERNAL_SERVICE_SECRET')
 
+
 delivery_bp = Blueprint('delivery', __name__)
 
 
@@ -172,13 +173,14 @@ def current_delivery():
 
             
             current_orders.append({
-                "order id": order.id,
+                "order_id": order.id,
                 "restaurant": resturant["name"],
-                "customer name" : customer["name"],
-                "customer number" : customer["phone_number"],
+                "customer_name" : customer["name"],
+                "customer_number" : customer["phone_number"],
                 "pickup": resturant["address"],
                 "delivery": order.delivery_address,
-                "total price": float(order.total_price)
+                "payment_method": order.payment_method,
+                "total_price": float(order.total_price)
             })
         return jsonify(current_orders), 200
     except Exception as e:
